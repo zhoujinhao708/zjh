@@ -1,0 +1,17 @@
+# Keil 编译产物
+Output/
+Listing/
+*.uvguix.*
+*.bak
+*.dep
+*.crf
+*.o
+*.d
+*.lst
+*.map
+*.axf
+*.hex
+*.htm
+*.lnp
+*.sct
+*.build_log.htm
