@@ -1,0 +1,46 @@
+name: Sync from code-daily
+
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  push:
+    paths:
+      - '.github/workflows/sync-code-daily.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-from-code-daily
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout target repo
+        uses: actions/checkout@v4
+
+      - name: Mirror xxk-phy/code-daily content
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git clone --depth 1 https://github.com/xxk-phy/code-daily.git /tmp/code-daily
+          upstream_sha="$(git -C /tmp/code-daily rev-parse --short=7 HEAD)"
+
+          # 用 code-daily 的内容覆盖本仓库工作区（保留 .git 和 .github，删除其余多余文件）
+          rsync -a --delete --exclude='.git/' --exclude='.github/' /tmp/code-daily/ ./
+
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "内容已一致，无需提交"
+            exit 0
+          fi
+
+          git add -A
+          git commit -m "同步 xxk-phy/code-daily@${upstream_sha}"
+          git push
