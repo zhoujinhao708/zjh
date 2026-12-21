@@ -33,8 +33,8 @@ jobs:
           git clone --depth 1 https://github.com/xxk-phy/code-daily.git /tmp/code-daily
           upstream_sha="$(git -C /tmp/code-daily rev-parse --short=7 HEAD)"
 
-          # 用 code-daily 的内容覆盖本仓库工作区（保留 .git、.github 和根目录的 DHT11温湿度传感器/、FreeRTOS多任务硬件控制/，删除其余多余文件）
-          rsync -a --delete --exclude='.git/' --exclude='.github/' --exclude='/DHT11温湿度传感器/' --exclude='/FreeRTOS多任务硬件控制/' /tmp/code-daily/ ./
+          # 用 code-daily 的内容覆盖本仓库工作区（保留 .git、.github 和根目录的 DHT11温湿度传感器/、FreeRTOS多任务硬件控制/、LCD显示周金灏/，删除其余多余文件）
+          rsync -a --delete --exclude='.git/' --exclude='.github/' --exclude='/DHT11温湿度传感器/' --exclude='/FreeRTOS多任务硬件控制/' --exclude='/LCD显示周金灏/' /tmp/code-daily/ ./
 
           if [ -z "$(git status --porcelain)" ]; then
             echo "内容已一致，无需提交"
